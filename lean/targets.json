@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-202425-7CD2-RackTensorAssociativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6f33bbf188361d4ac56a2d6c4550a7bc5e7c4f772037971408520921d962a21c",
+      "source": {
+        "revision": "42b00af1363bcf65f05ee8b8e2207a69eb909b1f",
+        "path": "README.md",
+        "sha256": "65ea52c0e7910a91205d2ab76f3dae4a800c00135c4c724f0877c7e567aad554",
+        "authors": [
+          "Lực Ta"
+        ],
+        "locator": "arXiv:2504.12671v4, page 23, Section 7, item (7), whether the ordinary tensor is associative in Rack.",
+        "prior_credit": "Lực Ta posed the question. Trureturing formalized a counterexample in Rack using a two-element trivial quandle twice and a three-element dihedral quandle."
+      },
+      "reading": {
+        "en": {
+          "statement": "In the category Rack of racks, does the ordinary tensor product admit a natural isomorphism from $A \\otimes (B \\otimes C)$ to $(A \\otimes B) \\otimes C$? Its component must be an isomorphism in Rack for every triple of objects, and the family must be natural in all three variables.",
+          "title": "Associativity of the ordinary tensor product of racks",
+          "value": "Determine whether the ordinary rack tensor has a natural associator on all triples of racks."
+        },
+        "zh": {
+          "statement": "在 rack 范畴 Rack 中，普通张量积是否存在从 $A \\otimes (B \\otimes C)$ 到 $(A \\otimes B) \\otimes C$ 的自然同构？每个对象三元组上的分量都须是 Rack 中的同构，且这一族同构须对三个变量均自然。",
+          "title": "Rack 的普通张量积结合性",
+          "value": "判定普通 rack 张量积在全体 rack 三元组上是否有自然结合子。"
+        }
+      }
+    }
+  }
 }
