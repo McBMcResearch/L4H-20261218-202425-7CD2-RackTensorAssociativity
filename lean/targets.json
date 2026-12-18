@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "6f33bbf188361d4ac56a2d6c4550a7bc5e7c4f772037971408520921d962a21c",
       "source": {
-        "revision": "42b00af1363bcf65f05ee8b8e2207a69eb909b1f",
+        "revision": "b3c186ec3331785a8c238d3525b95f4e1e506d62",
         "path": "README.md",
-        "sha256": "65ea52c0e7910a91205d2ab76f3dae4a800c00135c4c724f0877c7e567aad554",
+        "sha256": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d",
         "authors": [
           "Lực Ta"
         ],
