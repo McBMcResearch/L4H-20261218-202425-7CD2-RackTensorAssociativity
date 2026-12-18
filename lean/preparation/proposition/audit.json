@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "结构只要求 Rack carrier，允许空载体、无限载体和非幂等 rack，也允许所有 quandle 作为 Rack 对象。",
+      "clause": "rack-category",
+      "conclusion": "任意 rack 可用恒等一元等价打包，忘却一元字段恢复定义 2.1、2.2 的范畴与态射条件。",
+      "definitions": "原文用左平移 s_a，Lean 中 a ◃ b 对应 s_a(b)，即原文说明的右记号 b ▷ a。",
+      "dependencies": "Mathlib 的 ShelfHom 保持前向作用，作用可逆性再由左平移单射推出保持逆作用。",
+      "hypotheses": "对 false，unary_eq_id 强制一元等价逐点恒等，因此 TaHom 中的交换等式对所有 rack 态射成立。",
+      "nonvacuity": "每个 Rack carrier 取 Equiv.refl 都可以构造对象，Solution.lean 的 taIdentityRack 给出该构造。",
+      "quantifiers": "TaObject false 覆盖同一小宇宙中的任意载体和 rack 结构，TaHom 覆盖任意源、靶对象间的保运算映射。",
+      "scope_and_credit": "Lực Ta 的定义 2.1、2.2 决定此处 Rack 的含义。false 参数固定了本条目的范畴。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空生成集对应空 rack，逆作用的关系来自可逆左平移。对象的无限性和非 medial 性均不改变泛性质。",
+      "clause": "ordinary-tensor",
+      "conclusion": "同一对对象的任意两个代表由唯一保纯张量的同构联系，因此实现使用泛性质即可确定普通张量。",
+      "definitions": "定义 6.1 的普通 rack 张量是自由 rack 对 (T1)、(T2) 生成的作用及逆作用关系取商。",
+      "dependencies": "命题 6.5 连接商表示与提升性质。上游对生成元、正作用和逆作用项逐项证明提升唯一性。",
+      "hypotheses": "每对对象所选张量代表须满足 TaTensor 的全部泛性质，尤其包括对任意测试 rack 的提升唯一性。",
+      "nonvacuity": "定义 6.1 给出普通张量的代表，上游 Term、Rel、Tensor 与 universal 展示同一宇宙的构造。",
+      "quantifiers": "TaTensorProduct 为每对同一小宇宙中的 rack 给出一个对象与纯张量映射，覆盖内层与外层所需各对对象。",
+      "scope_and_credit": "普通张量的定义归于 Lực Ta。定理 6.7 的 medial 张量通过另一个商构造，适用其对应范畴。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许空因子导致没有元素对。逐变量保作用也适用于非平凡、非幂等的切片。",
+      "clause": "bihomomorphisms",
+      "conclusion": "两个保持条件恰好表达逐变量 rack 同态，使纯张量映射和泛性质的输入使用同一种接口。",
+      "definitions": "TaBihom 将定义 6.3 的积上函数写成柯里化形式，map_left 与 map_right 分别检查两种切片。",
+      "dependencies": "正作用的保持蕴含逆作用的保持，因此切片的定义符合 Rack 态射和 (T1)、(T2) 的逆作用关系。",
+      "hypotheses": "A、B、X 各自是小 rack，并以恒等一元作用打包。一元保持字段可由恒等性构造。",
+      "nonvacuity": "纯张量本身就是双同态。任取 f、g 并在两变量先应用这些态射仍得到双同态。",
+      "quantifiers": "对所有 a、a′、b，保持第一切片的运算。对所有 a、b、b′，保持第二切片的运算。",
+      "scope_and_credit": "逐变量保持条件取自 Lực Ta 的定义 6.3。反例中的三元见证还须通过外层双同态的要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "目标涵盖无限与非 medial rack。没有纯张量时，唯一性仍要求空源情形对应的初始性质。",
+      "clause": "universal-property",
+      "conclusion": "提升存在且唯一。特别地，两个张量态射在纯张量上一致时便处处相等。",
+      "definitions": "TaTensor.pure 对应命题 6.5 的 ψ，g 对应 β，逐点等式与论文的 β0 = βψ 等价。",
+      "dependencies": "存在性用自由 rack 商上的求值，唯一性来自纯张量生成。证明借助它比较任意内外层代表。",
+      "hypotheses": "所需输入仅是两个 rack、一个目标 rack 和逐变量保持运算的映射。Rack 分支中的一元条件自动满足。",
+      "nonvacuity": "普通张量的建造给出全部对的 pure 与 universal。将同一泛性质应用到配对的两个代表可得到互逆态射。",
+      "quantifiers": "对任意目标 X 和任意双同态 f，存在唯一 TaHom g，使该等式对所有 a、b 成立。",
+      "scope_and_credit": "泛性质见 Lực Ta 的命题 6.5。Trureturing 的固定源文件用项商实现这项性质。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同构分量要求涵盖所有三元组，包括有限、无限和带空因子的对象组合。一个失败分量已足以否证。",
+      "clause": "component-isomorphism",
+      "conclusion": "两种语言的两个公式按同一顺序书写，Lean 分量类型也先右括号后左括号。",
+      "definitions": "分量是从右括号到左括号的 TaHom。双射 rack 同态的逆也保持运算，符合定义 2.2 的同构。",
+      "dependencies": "Solution.lean 的有限 Hom 集比较只使用四个代表的泛性质，排除任意从右到左的满 rack 态射。",
+      "hypotheses": "四处张量对象都来自统一的 TaTensorProduct。分量需保持 Rack 运算，且类型中的源、靶保留括号顺序。",
+      "nonvacuity": "任取代表，在 (T,T,D) 的候选分量若双射便满射，预合成将给出相反方向的 Hom 集单射。",
+      "quantifiers": "同一族 α 对每个 A、B、C 给出一个分量，且每个分量的底层映射都须双射。",
+      "scope_and_credit": "Lực Ta 提出结合性问题。二元平凡 quandle 与三元二面体 quandle 的反例由 Trureturing 形式化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意态射可取恒等、复合或非双射。同一泛性质说明张量诱导映射保存恒等与复合。",
+      "clause": "three-variable-naturality",
+      "conclusion": "逐点等式是 leftMap 跟在 α 后与 α′ 跟在 rightMap 后相等，也即三元自然性方块交换。",
+      "definitions": "TaTensorMap 规定纯张量 a ⊗ b 映到 f(a) ⊗ g(b)。leftMap 和 rightMap 分别使用对应的内层诱导映射。",
+      "dependencies": "自然性用泛性质确定间接量化的诱导映射。单分量反例使用较弱的双射要求即可闭合否证。",
+      "hypotheses": "fg 由 f 与 g 诱导，gh 由 g 与 h 诱导。再分别用 fg 与 h、f 与 gh 得到两个外层映射。",
+      "nonvacuity": "两个内层映射可由泛性质先取到，之后两个外层映射也存在且唯一，所以自然性条件对每组三元态射生效。",
+      "quantifiers": "任意两组三元对象及三个态射都在量词内，四个诱导映射受各自的 TaTensorMap 条件约束。",
+      "scope_and_credit": "冻结双语题面把 Lực Ta 的结合性问题具体化为三元自然同构。一个分量失败也排除任何带更强相容律的结合子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原文同项还提出幺核和 GLR 问题。此处命题结论的量域是 Rack 的普通张量结合性。",
+      "clause": "rack-associativity-question",
+      "conclusion": "wishpool_disproof 直接给出 ¬ wishpool_target_prop，通过拒绝该三元组上的满态射否定存在性。",
+      "definitions": "TaHasAssociator false 使用普通 Rack 张量的泛性质与三变量自然性等式给出正式题意。",
+      "dependencies": "入口取 taNoAssociator false，以候选泛性质和移植的 Hom 集论证闭合。上游固定 claim 与 result 另有类型化引用。",
+      "hypotheses": "正向目标对所有小 rack 提问。Solution.lean 可把任意候选同构族应用到固定有限三元组。",
+      "nonvacuity": "目标为定义 6.1 的真实张量代表提出结合性要求，见证在左括号可提升而在右括号不可提升。",
+      "quantifiers": "wishpool_target_prop 是闭 Prop。存在一套张量代表和一个同构族，对象、态射和自然性随后全部受量化。",
+      "scope_and_credit": "论文问题归功于 Lực Ta，既有反例归功于 Trureturing。当前题项登记为 open-question，既有 Lean 源标 prior-solution。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbd04022bc009604bee96d5b84e94c7b4379b5bf62783c9b08554af491f945e5",
+  "repository": "lean4human/L4H-20261218-202425-7CD2-RackTensorAssociativity",
+  "reviewer_operation": "site-review-OAwNP-9H6zGzFQx5HFbksuSh9RXS4j_OgUsVnwwWINc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文 §7(7) 第 23 页点明普通张量的 Rack 与 GLR 场景并询问结合性。定义 2.1、2.2 给出范畴与同构，定义 6.1、6.3 和命题 6.5 给出运算、双同态及其泛性质。双语题面将 Rack 子问具体化为指定方向的三元自然同构。核读覆盖对象、态射、两层张量、所有同构分量、诱导映射及自然性，对应闭命题 TaHasAssociator false。定理 6.9 的单位给出提问背景，反例已经排除一个同构分量，因而也排除带相容律的结合子。",
+  "source_digest": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d",
+  "target_id": "proposition"
+}
