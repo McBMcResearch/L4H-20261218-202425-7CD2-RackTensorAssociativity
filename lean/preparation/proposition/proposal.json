@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Objects are all small racks, and morphisms preserve the rack operation.",
+      "id": "rack-category",
+      "lean_fragment": "structure TaObject (gl : Bool) where\n  carrier : Type\n  rack : Rack carrier\n  unary : carrier ≃ carrier\n  map_unary : ∀ a b, unary (@Shelf.act carrier rack.toShelf a b) =\n    @Shelf.act carrier rack.toShelf (unary a) (unary b)\n  commute_unary : ∀ a b, unary (@Shelf.act carrier rack.toShelf a b) =\n    @Shelf.act carrier rack.toShelf a (unary b)\n  unary_eq_id : gl = false → ∀ a, unary a = a\n\nvariable {gl : Bool}\n\ninstance (A : TaObject gl) : Rack A.carrier := A.rack\n\nabbrev TaHom (A B : TaObject gl) :=\n  {f : A.carrier →◃ B.carrier // ∀ a, f (A.unary a) = B.unary (f a)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the ordinary rack tensor of Definition 6.1 with relations (T1) and (T2)",
+      "id": "ordinary-tensor",
+      "lean_fragment": "/-- Proposition 6.5 characterizes the ordinary tensor in Definition 6.1. -/\nstructure TaTensor (A B P : TaObject gl) where\n  pure : TaBihom A B P\n  universal : ∀ (X : TaObject gl) (f : TaBihom A B X),\n    ∃! g : TaHom P X, ∀ a b, g.val (pure.toFun a b) = f.toFun a b\n\n/-- A choice of representing object and pure map for every pair. -/\nstructure TaTensorProduct (gl : Bool) where\n  obj : TaObject gl → TaObject gl → TaObject gl\n  tensor : ∀ A B, TaTensor A B (obj A B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maps that are rack homomorphisms in each variable",
+      "id": "bihomomorphisms",
+      "lean_fragment": "structure TaBihom (A B X : TaObject gl) where\n  toFun : A.carrier → B.carrier → X.carrier\n  map_left : ∀ a a' b, toFun (a ◃ a') b = toFun a b ◃ toFun a' b\n  map_right : ∀ a b b', toFun a (b ◃ b') = toFun a b ◃ toFun a b'\n  unary_left : ∀ a b, toFun (A.unary a) b = X.unary (toFun a b)\n  unary_right : ∀ a b, toFun a (B.unary b) = X.unary (toFun a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "characterized by the universal property for maps that are rack homomorphisms in each variable (Proposition 6.5).",
+      "id": "universal-property",
+      "lean_fragment": "structure TaTensor (A B P : TaObject gl) where\n  pure : TaBihom A B P\n  universal : ∀ (X : TaObject gl) (f : TaBihom A B X),\n    ∃! g : TaHom P X, ∀ a b, g.val (pure.toFun a b) = f.toFun a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在 rack 范畴 Rack 中，普通张量积是否存在从 $A \\otimes (B \\otimes C)$ 到 $(A \\otimes B) \\otimes C$ 的自然同构？每个对象三元组上的分量都须是 Rack 中的同构",
+      "id": "component-isomorphism",
+      "lean_fragment": "  ∃ (T : TaTensorProduct gl)\n    (α : ∀ A B C, TaHom (T.obj A (T.obj B C)) (T.obj (T.obj A B) C)),\n    (∀ A B C, Function.Bijective (α A B C).val) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and the family must be natural in all three variables.",
+      "id": "three-variable-naturality",
+      "lean_fragment": "def TaTensorMap (T : TaTensorProduct gl) {A B C D : TaObject gl}\n    (f : TaHom A C) (g : TaHom B D) (h : TaHom (T.obj A B) (T.obj C D)) : Prop :=\n  ∀ a b, h.val ((T.tensor A B).pure.toFun a b) =\n    (T.tensor C D).pure.toFun (f.val a) (g.val b)\n\n/-- The naturality equation is tested against the induced maps on both bracketings. -/\ndef TaHasAssociator (gl : Bool) : Prop :=\n  ∃ (T : TaTensorProduct gl)\n    (α : ∀ A B C, TaHom (T.obj A (T.obj B C)) (T.obj (T.obj A B) C)),\n    (∀ A B C, Function.Bijective (α A B C).val) ∧\n    ∀ (A B C A' B' C' : TaObject gl)\n      (f : TaHom A A') (g : TaHom B B') (h : TaHom C C')\n      (fg : TaHom (T.obj A B) (T.obj A' B'))\n      (gh : TaHom (T.obj B C) (T.obj B' C'))\n      (leftMap : TaHom (T.obj (T.obj A B) C) (T.obj (T.obj A' B') C'))\n      (rightMap : TaHom (T.obj A (T.obj B C)) (T.obj A' (T.obj B' C'))),\n      TaTensorMap T f g fg → TaTensorMap T g h gh →\n      TaTensorMap T fg h leftMap → TaTensorMap T f gh rightMap →\n      ∀ x, leftMap.val ((α A B C).val x) = (α A' B' C').val (rightMap.val x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the category Rack of racks, does the ordinary tensor product admit a natural isomorphism",
+      "id": "rack-associativity-question",
+      "lean_fragment": "def wishpool_target_prop : Prop := TaHasAssociator false",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b3c186ec3331785a8c238d3525b95f4e1e506d62",
+  "reading": {
+    "en": {
+      "contribution": "This entry states the associativity question for the category of racks and gives a refutation for any choice of tensor representatives. The two groupings of the counterexample admit different numbers of maps to a particular four-element rack, which rules out an isomorphism.",
+      "credit": "Lực Ta posed the question. Trureturing formalized the prior counterexample using two copies of the two-element trivial quandle and the three-element dihedral quandle.",
+      "motivation": "Ta proved that the ordinary rack tensor has a unit. The associativity question asks whether the two ways to group three factors can be identified by isomorphisms that respect maps in all three factors.",
+      "statement": "In the category Rack of racks, does the ordinary tensor product admit a natural isomorphism from $A \\otimes (B \\otimes C)$ to $(A \\otimes B) \\otimes C$? Its component must be an isomorphism in Rack for every triple of objects, and the family must be natural in all three variables.",
+      "title": "Associativity of the ordinary tensor product of racks"
+    },
+    "zh": {
+      "contribution": "本条目陈述 rack 范畴中的结合性问题，并给出适用于任意张量代表的否证。反例的两种括号方式到某个四元 rack 的同态数不同，因此两者不同构。",
+      "credit": "Lực Ta 提出问题。Trureturing 用两个二元平凡 quandle 和一个三元二面体 quandle 形式化了先前的反例。",
+      "motivation": "Ta 证明了普通 rack 张量积有单位对象。结合性问题问的是，三个因子的两种括号方式能否通过对三个变量都自然的同构联系起来。",
+      "statement": "在 rack 范畴 Rack 中，普通张量积是否存在从 $A \\otimes (B \\otimes C)$ 到 $(A \\otimes B) \\otimes C$ 的自然同构？每个对象三元组上的分量都须是 Rack 中的同构，且这一族同构须对三个变量均自然。",
+      "title": "Rack 的普通张量积结合性"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-202425-7CD2-RackTensorAssociativity",
+  "review_scope": {
+    "boundary_cases": "空 rack、无限 rack 及未满足 quandle 幂等律的 rack 都在量词范围内。空因子的张量由空生成集给出，包含纯张量条件为空的情形。",
+    "correspondence": {
+      "conclusion": "存在从 A ⊗ (B ⊗ C) 到 (A ⊗ B) ⊗ C 的同构族，其自然性等式适用于所有三元态射。",
+      "correspondence": "恒等一元结构可赋给任意 rack，相关保持条件自动成立。泛性质把候选代表与定义 6.1 的代表通过唯一的保纯张量同构自然地联系起来。",
+      "definitions": "对象与态射取定义 2.1、2.2。普通张量按定义 6.1 的 (T1)、(T2) 和命题 6.5 的泛性质确定。定义 6.3 给出逐变量同态条件。",
+      "hypotheses": "同一小宇宙内，每对 rack 的纯张量映射须对任意 rack 目标及任意双同态给出唯一提升。",
+      "reviewer": "site-review-OAwNP-9H6zGzFQx5HFbksuSh9RXS4j_OgUsVnwwWINc",
+      "scope": "本条目取 Rack 的普通张量结合性。GLR 的结合性、幺核识别及定理 6.7 的 medial 张量各有自己的范畴或运算。",
+      "source_statement": "arXiv:2504.12671v4 第 23 页第 7 节第 (7) 问询问普通张量的结合性。本条目取其中 Rack 的结合性子问。"
+    },
+    "dependencies": "目标用 Mathlib 的 rack 与保作用映射。独立入口使用任意代表的泛性质及移植的有限 Hom 集证明，固定上游 result 由单独的声明引用。",
+    "domains": "所有对象与泛性质的余域都是同一小宇宙中的 rack。态射是任意保持 rack 运算的映射，有限性仅用于构造反例的比较集。",
+    "nonvacuity": "定义 6.1 构造每对对象的普通张量。泛性质对纯张量切片合成任意输入态射后产生唯一诱导映射，四个自然性前提同时可实例化。",
+    "preparer": "site-publication-b3c186ec3331785a8c238d3525b95f4e1e506d62",
+    "reviewer": "site-review-OAwNP-9H6zGzFQx5HFbksuSh9RXS4j_OgUsVnwwWINc",
+    "source_sha256": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d",
+    "target_digest": "6f33bbf188361d4ac56a2d6c4550a7bc5e7c4f772037971408520921d962a21c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lực Ta"
+    ],
+    "locator": "arXiv:2504.12671v4, page 23, Section 7, item (7), whether the ordinary tensor is associative in Rack.",
+    "path": "README.md",
+    "prior_credit": "Lực Ta posed the question. Trureturing formalized a counterexample in Rack using a two-element trivial quandle twice and a three-element dihedral quandle.",
+    "revision": "b3c186ec3331785a8c238d3525b95f4e1e506d62",
+    "sha256": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d"
+  },
+  "source_digest": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d",
+  "sources": {
+    "README.md": {
+      "sha256": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Quandle\nimport Mathlib.SetTheory.Cardinal.NatCard\n\n\n/-!\nAssociativity of the ordinary tensor product of racks\nRack 的普通张量积结合性\n\nLực Ta, arXiv:2504.12671v4, §7(7), associativity question for Rack.\nIn Rack, does the ordinary tensor of Definition 6.1 possess a natural\nisomorphism between the two bracketings on all triples of objects?\n\nLực Ta，arXiv:2504.12671v4，第 7 节第 (7) 问中关于 Rack 的结合性问题。\n在 Rack 中，定义 6.1 的普通张量积是否对所有对象三元组\n给出两个加括号方式之间的自然同构？\n-/\n\nopen scoped Quandles\n\n/-- A small rack with Ta's GL-structure. For Rack the unary operation is the identity. -/\nstructure TaObject (gl : Bool) where\n  carrier : Type\n  rack : Rack carrier\n  unary : carrier ≃ carrier\n  map_unary : ∀ a b, unary (@Shelf.act carrier rack.toShelf a b) =\n    @Shelf.act carrier rack.toShelf (unary a) (unary b)\n  commute_unary : ∀ a b, unary (@Shelf.act carrier rack.toShelf a b) =\n    @Shelf.act carrier rack.toShelf a (unary b)\n  unary_eq_id : gl = false → ∀ a, unary a = a\n\nvariable {gl : Bool}\n\ninstance (A : TaObject gl) : Rack A.carrier := A.rack\n\nabbrev TaHom (A B : TaObject gl) :=\n  {f : A.carrier →◃ B.carrier // ∀ a, f (A.unary a) = B.unary (f a)}\n\n/-- Both slices are homomorphisms in the chosen category. -/\nstructure TaBihom (A B X : TaObject gl) where\n  toFun : A.carrier → B.carrier → X.carrier\n  map_left : ∀ a a' b, toFun (a ◃ a') b = toFun a b ◃ toFun a' b\n  map_right : ∀ a b b', toFun a (b ◃ b') = toFun a b ◃ toFun a b'\n  unary_left : ∀ a b, toFun (A.unary a) b = X.unary (toFun a b)\n  unary_right : ∀ a b, toFun a (B.unary b) = X.unary (toFun a b)\n\n/-- Proposition 6.5 characterizes the ordinary tensor in Definition 6.1. -/\nstructure TaTensor (A B P : TaObject gl) where\n  pure : TaBihom A B P\n  universal : ∀ (X : TaObject gl) (f : TaBihom A B X),\n    ∃! g : TaHom P X, ∀ a b, g.val (pure.toFun a b) = f.toFun a b\n\n/-- A choice of representing object and pure map for every pair. -/\nstructure TaTensorProduct (gl : Bool) where\n  obj : TaObject gl → TaObject gl → TaObject gl\n  tensor : ∀ A B, TaTensor A B (obj A B)\n\n/-- The universal property specifies the induced tensor map by its pure values. -/\ndef TaTensorMap (T : TaTensorProduct gl) {A B C D : TaObject gl}\n    (f : TaHom A C) (g : TaHom B D) (h : TaHom (T.obj A B) (T.obj C D)) : Prop :=\n  ∀ a b, h.val ((T.tensor A B).pure.toFun a b) =\n    (T.tensor C D).pure.toFun (f.val a) (g.val b)\n\n/-- The naturality equation is tested against the induced maps on both bracketings. -/\ndef TaHasAssociator (gl : Bool) : Prop :=\n  ∃ (T : TaTensorProduct gl)\n    (α : ∀ A B C, TaHom (T.obj A (T.obj B C)) (T.obj (T.obj A B) C)),\n    (∀ A B C, Function.Bijective (α A B C).val) ∧\n    ∀ (A B C A' B' C' : TaObject gl)\n      (f : TaHom A A') (g : TaHom B B') (h : TaHom C C')\n      (fg : TaHom (T.obj A B) (T.obj A' B'))\n      (gh : TaHom (T.obj B C) (T.obj B' C'))\n      (leftMap : TaHom (T.obj (T.obj A B) C) (T.obj (T.obj A' B') C'))\n      (rightMap : TaHom (T.obj A (T.obj B C)) (T.obj A' (T.obj B' C'))),\n      TaTensorMap T f g fg → TaTensorMap T g h gh →\n      TaTensorMap T fg h leftMap → TaTensorMap T f gh rightMap →\n      ∀ x, leftMap.val ((α A B C).val x) = (α A' B' C').val (rightMap.val x)\n\n/-- Is the ordinary tensor associative in Rack?\n普通张量积是否在 Rack 中具有结合性？ -/\ndef wishpool_target_prop : Prop := TaHasAssociator false\n",
+    "state": "preparing",
+    "target_digest": "6f33bbf188361d4ac56a2d6c4550a7bc5e7c4f772037971408520921d962a21c"
+  },
+  "target_id": "proposition"
+}

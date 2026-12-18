@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6f33bbf188361d4ac56a2d6c4550a7bc5e7c4f772037971408520921d962a21c",
-      "source": {
-        "revision": "b3c186ec3331785a8c238d3525b95f4e1e506d62",
-        "path": "README.md",
-        "sha256": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d",
-        "authors": [
-          "Lực Ta"
-        ],
-        "locator": "arXiv:2504.12671v4, page 23, Section 7, item (7), whether the ordinary tensor is associative in Rack.",
-        "prior_credit": "Lực Ta posed the question. Trureturing formalized a counterexample in Rack using a two-element trivial quandle twice and a three-element dihedral quandle."
-      },
       "reading": {
         "en": {
           "statement": "In the category Rack of racks, does the ordinary tensor product admit a natural isomorphism from $A \\otimes (B \\otimes C)$ to $(A \\otimes B) \\otimes C$? Its component must be an isomorphism in Rack for every triple of objects, and the family must be natural in all three variables.",
@@ -35,7 +23,43 @@
           "title": "Rack 的普通张量积结合性",
           "value": "判定普通 rack 张量积在全体 rack 三元组上是否有自然结合子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空 rack、无限 rack 及未满足 quandle 幂等律的 rack 都在量词范围内。空因子的张量由空生成集给出，包含纯张量条件为空的情形。",
+        "correspondence": {
+          "conclusion": "存在从 A ⊗ (B ⊗ C) 到 (A ⊗ B) ⊗ C 的同构族，其自然性等式适用于所有三元态射。",
+          "correspondence": "恒等一元结构可赋给任意 rack，相关保持条件自动成立。泛性质把候选代表与定义 6.1 的代表通过唯一的保纯张量同构自然地联系起来。",
+          "definitions": "对象与态射取定义 2.1、2.2。普通张量按定义 6.1 的 (T1)、(T2) 和命题 6.5 的泛性质确定。定义 6.3 给出逐变量同态条件。",
+          "hypotheses": "同一小宇宙内，每对 rack 的纯张量映射须对任意 rack 目标及任意双同态给出唯一提升。",
+          "reviewer": "site-review-OAwNP-9H6zGzFQx5HFbksuSh9RXS4j_OgUsVnwwWINc",
+          "scope": "本条目取 Rack 的普通张量结合性。GLR 的结合性、幺核识别及定理 6.7 的 medial 张量各有自己的范畴或运算。",
+          "source_statement": "arXiv:2504.12671v4 第 23 页第 7 节第 (7) 问询问普通张量的结合性。本条目取其中 Rack 的结合性子问。"
+        },
+        "dependencies": "目标用 Mathlib 的 rack 与保作用映射。独立入口使用任意代表的泛性质及移植的有限 Hom 集证明，固定上游 result 由单独的声明引用。",
+        "domains": "所有对象与泛性质的余域都是同一小宇宙中的 rack。态射是任意保持 rack 运算的映射，有限性仅用于构造反例的比较集。",
+        "evidence": {
+          "audit_sha256": "1bd73a58ef40c3f99d6e62b75efff8dd2fe000d53d934cd455d5f47976d6e736",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbd04022bc009604bee96d5b84e94c7b4379b5bf62783c9b08554af491f945e5"
+        },
+        "nonvacuity": "定义 6.1 构造每对对象的普通张量。泛性质对纯张量切片合成任意输入态射后产生唯一诱导映射，四个自然性前提同时可实例化。",
+        "preparer": "site-publication-b3c186ec3331785a8c238d3525b95f4e1e506d62",
+        "reviewer": "site-review-OAwNP-9H6zGzFQx5HFbksuSh9RXS4j_OgUsVnwwWINc",
+        "source_sha256": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d",
+        "target_digest": "6f33bbf188361d4ac56a2d6c4550a7bc5e7c4f772037971408520921d962a21c"
+      },
+      "source": {
+        "authors": [
+          "Lực Ta"
+        ],
+        "locator": "arXiv:2504.12671v4, page 23, Section 7, item (7), whether the ordinary tensor is associative in Rack.",
+        "path": "README.md",
+        "prior_credit": "Lực Ta posed the question. Trureturing formalized a counterexample in Rack using a two-element trivial quandle twice and a three-element dihedral quandle.",
+        "revision": "b3c186ec3331785a8c238d3525b95f4e1e506d62",
+        "sha256": "ac7768dad9a2692beb314d8d06e48efb183818c71133abe89502fefe854f348d"
+      },
+      "state": "ready",
+      "target_digest": "6f33bbf188361d4ac56a2d6c4550a7bc5e7c4f772037971408520921d962a21c"
     }
   }
 }
